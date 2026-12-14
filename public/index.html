@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pixora">
+  <meta name="format-detection" content="telephone=no">
+  <script>document.documentElement.classList.toggle("tt",window.matchMedia("(max-width: 1100px), (pointer: coarse)").matches);</script>
+  <meta name="description" content="Pixora — share the moments that matter.">
+  <title>Pixora — Share your world</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/pixora-mark.svg?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/pixora-icon-180.png?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=18">
+  <link rel="stylesheet" href="/tiktok.css?v=1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Pixora home" data-view="home">
+        <img src="/pixora-mark.svg" alt="" class="brand-mark">
+        <span>pixora</span>
+      </a>
+      <div class="sidebar-label">MENU</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
+        <button class="nav-item" data-view="explore"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg></span><span>Explore</span></button>
+        <button class="nav-item" data-view="sparks"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.1 7.1L21 12l-6.9 2.9L12 22l-2.1-7.1L3 12l6.9-2.9z"/></svg></span><span>Sparks</span><span class="nav-new">NEW</span></button>
+        <button class="nav-item" data-view="messages"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.3a7.7 7.7 0 0 1-7.7 7.7H5l1.2-3.2a7.7 7.7 0 1 1 14.3-4.2Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span><span>Messages</span></button>
+        <button class="nav-item" data-view="notifications"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span>Notifications</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="account-switcher" id="accountSwitcher">
+          <span class="avatar avatar-me" id="accountAvatar">?</span>
+          <span class="account-copy"><strong>Profile</strong><small>Your space</small></span>
+          <span class="switch-chevron">↗</span>
+        </button>
+        <button class="account-menu-toggle" id="accountMenuToggle" aria-label="Open account menu" aria-expanded="false">⌃</button>
+        <div class="account-menu hidden" id="accountMenu">
+          <div class="menu-heading">Your Pixora</div>
+          <button class="account-menu-item" id="accountMenuProfile">◎ <span>Your account</span></button>
+          <button class="account-menu-item" id="accountMenuSettings">⚙ <span>Settings</span></button>
+          <div class="account-option"><span class="avatar avatar-me" id="accountOptionAvatar">?</span><span><b id="accountUsername">@loading</b><small id="accountDisplayName">Loading profile…</small></span><span class="check">✓</span></div>
+          <div class="menu-divider"></div>
+          <button class="add-account" id="signOutButton">↗ Sign out of Pixora</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-profile-button" id="mobileProfileButton" type="button" aria-label="Open your profile"><span class="avatar mobile-profile-avatar" id="mobileProfileAvatar">?</span></button>
+        <a class="mobile-brand" href="#" data-view="home"><img src="/pixora-mark.svg" alt="">pixora</a>
+        <div class="topbar-context"><span class="live-dot"></span> YOUR DAILY MOMENTS</div>
+        <div class="topbar-actions">
+          <label class="search-box"><span class="search-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg></span><input id="searchInput" type="search" placeholder="Search people, captions…" enterkeyhint="search" aria-label="Search"></label>
+          <button class="icon-button" aria-label="Open notifications" data-view="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
+          <button class="create-button" id="createButton">＋ <span>Create</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-heading">
+          <div><p class="eyebrow">MONDAY, YOUR WAY</p><h1 id="pageTitle">Your feed<span>.</span></h1><p class="page-subtitle" id="pageSubtitle">A little window into everyone's world.</p></div>
+          <div class="feed-switch" id="feedSwitch"><button class="selected" data-feed="for-you">For you</button><button data-feed="following">Following</button></div>
+        </section>
+
+        <section class="stories-section" id="storiesSection">
+          <div class="section-top"><div><h2>Stories</h2><p>Little moments, here for 24 hours</p></div><div class="stories-head-actions"><button class="text-button" id="addStory">＋ Add story</button><button class="text-button" id="allStories">See all <span>→</span></button></div></div>
+          <div class="stories-row stories-empty" id="storiesRow">
+            <div class="empty-inline"><span class="empty-icon">◎</span><div><strong>Your Emnity connections will appear here</strong><small>Sign-in linking is being built so Pixora can show the accounts you follow.</small></div></div>
+          </div>
+        </section>
+
+        <section class="home-sparks-section" id="homeSparksSection"><div class="section-top"><div><h2>Sparks</h2><p>Keep scrolling for the next one</p></div><button class="text-button" id="openSparks" data-view="sparks">Open Sparks ↗</button></div><div class="home-sparks-feed" id="homeSparksFeed"><div class="home-sparks-empty">Loading Sparks…</div></div></section>
+        <div class="feed-layout">
+          <section class="feed-column" id="feedColumn">
+            <div class="empty-feed">
+              <span class="empty-feed-mark">✦</span>
+              <h2>Your feed starts here</h2>
+              <p>Your Emnity account is connected. Your Pixora feed will appear here as Pixora features are built. No demo accounts or sample posts.</p>
+            </div>
+          </section>
+
+          <aside class="right-rail">
+            <div class="profile-mini"><div class="mini-top"><span class="avatar avatar-me" id="profileAvatar">?</span><span><b id="profileDisplayName">Emnity account</b><small id="profileUsername">Loading profile…</small></span></div><div class="mini-stats"><div><b>—</b><small>posts</small></div><div><b>—</b><small>followers</small></div><div><b>—</b><small>following</small></div></div></div>
+            <div class="suggestions">
+              <div class="section-top"><div><h2>People to discover</h2><p>Find people from Emnity Social</p></div></div>
+              <div class="empty-inline"><span class="empty-icon">⌕</span><div><strong>Accounts will load here</strong><small>We'll show real Emnity profiles after secure account linking is ready.</small></div></div>
+            </div>
+            <div class="ecosystem-card"><span class="ecosystem-mark">e</span><div><b>Made for your moments.</b><p>Part of the Emnity ecosystem.</p></div></div>
+            <footer class="side-footer">ABOUT · GUIDELINES · PRIVACY<br><span>© 2026 PIXORA · PHASE 4</span></footer>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-view="home"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Home</small></button>
+    <button data-view="explore"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg></span><small>Explore</small></button>
+    <button class="tt-create" id="mobileCreate" type="button" aria-label="Create"><span class="tt-create-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <button data-view="inbox"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.3a7.7 7.7 0 0 1-7.7 7.7H5l1.2-3.2a7.7 7.7 0 1 1 14.3-4.2Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><i class="tt-badge hidden" id="inboxBadge"></i></span><small>Inbox</small></button>
+    <button data-view="profile"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 21a7.2 7.2 0 0 1 14.4 0"/></svg></span><small>Profile</small></button>
+  </nav>
+
+  <div class="tt-feedbar hidden" id="ttFeedbar">
+    <button class="tt-fb-icon" id="ttStoriesBtn" type="button" aria-label="Stories"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 2.4"/><circle cx="12" cy="12" r="3.2"/></svg><i class="tt-dot hidden" id="ttStoriesDot"></i></button>
+    <div class="tt-tabs" role="tablist" aria-label="Feed">
+      <button type="button" role="tab" data-tt-tab="following">Following</button>
+      <button type="button" role="tab" data-tt-tab="home" class="active">For You</button>
+      <button type="button" role="tab" data-tt-tab="sparks">Sparks</button>
+    </div>
+    <button class="tt-fb-icon" id="ttSearchBtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg></button>
+  </div>
+
+  <div class="tt-viewer hidden" id="ttViewer" role="dialog" aria-modal="true" aria-label="Post viewer">
+    <button class="tt-viewer-close" id="ttViewerClose" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="tt-viewer-col" id="ttViewerCol"></div>
+  </div>
+
+  <section class="story-viewer hidden" id="storyViewer" aria-hidden="true">
+    <div class="story-viewer-panel" role="dialog" aria-modal="true" aria-label="Story viewer">
+      <div class="story-progress" id="storyProgress"><i></i></div>
+      <header class="story-viewer-header"><div><strong id="storyViewerName">Story</strong><small id="storyViewerHandle"></small></div><button class="studio-close" id="storyViewerClose" aria-label="Close Stories">×</button></header>
+      <button class="story-viewer-arrow story-viewer-prev" id="storyViewerPrev" aria-label="Previous story">‹</button>
+      <div id="storyViewerMedia" class="story-viewer-stage"></div>
+      <button class="story-viewer-arrow story-viewer-next" id="storyViewerNext" aria-label="Next story">›</button>
+      <p id="storyViewerCaption" class="story-viewer-caption"></p>
+    </div>
+  </section>
+  <section class="studio-backdrop hidden" id="studioBackdrop" aria-hidden="true">
+    <div class="studio-dialog" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+      <header class="studio-header"><div><p class="eyebrow">CREATE SOMETHING</p><h2 id="studioTitle">New Pixora moment</h2></div><button class="studio-close" id="studioClose" aria-label="Close">×</button></header>
+      <p class="studio-help">Choose a photo or video, then publish it as a Pixora post or a Spark.</p>
+      <label class="studio-picker" for="mediaFile"><span class="studio-picker-icon">＋</span><strong>Choose photo or video</strong><small>JPG, PNG, WEBP, GIF, MP4, MOV, or WEBM · up to 50 MB</small></label>
+      <input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" hidden>
+      <label class="studio-field-label" for="contentType">Publish as</label>
+      <select id="contentType" class="studio-select"><option value="post">Post · photo or video</option><option value="story">Story · disappears after 24 hours</option><option value="spark">Spark · short video</option></select>
+      <div class="studio-preview-wrap hidden" id="studioPreviewWrap"><img id="studioImagePreview" class="studio-preview hidden" alt="Selected media preview"><video id="studioVideoPreview" class="studio-preview hidden" controls playsinline></video><div class="video-trim-controls hidden" id="videoTrimControls"><label>Trim video</label><div><span>Start (seconds)</span><input id="videoTrimStart" type="number" min="0" step="0.1" value="0"><span>End (seconds)</span><input id="videoTrimEnd" type="number" min="0" step="0.1" value="0"></div><small id="videoTrimHint">Choose the section you want to keep.</small></div><label class="studio-caption-label" for="studioCaption">Caption</label><textarea id="studioCaption" class="studio-caption-input" maxlength="2200" rows="3" placeholder="Write a caption..."></textarea><label class="studio-caption-label" for="studioOverlay">Text overlay</label><input id="studioOverlay" class="studio-overlay-input" maxlength="100" placeholder="Add text to your moment..."><div class="studio-overlay-preview" id="studioOverlayPreview"></div></div>
+      <p class="studio-status" id="studioStatus" role="status">Your media will be uploaded securely and saved to your Pixora feed when you publish.</p>
+      <div class="studio-actions"><button class="studio-secondary" id="studioCancel">Cancel</button><button class="studio-upload" id="studioUpload" disabled>Publish</button></div>
+    </div>
+  </section>
+  <section class="settings-backdrop hidden" id="settingsBackdrop" aria-hidden="true">
+    <div class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="settings-dialog-header"><div><p class="eyebrow">ACCOUNT & COMMUNITY</p><h2 id="settingsTitle">Settings</h2></div><button class="studio-close" id="settingsClose" aria-label="Close settings">×</button></header>
+      <div class="settings-dialog-body">
+        <nav class="settings-menu" aria-label="Account settings">
+          <button class="settings-menu-item active" data-settings-tab="personal">◎ <span>My profile</span></button>
+          <button class="settings-menu-item" data-settings-tab="plus">✦ <span>Emnity Plus</span></button>
+          <button class="settings-menu-item" data-settings-tab="moderation">◇ <span>Moderation</span></button>
+          <button class="settings-menu-item" data-settings-tab="terms">▤ <span>Terms &amp; Conditions</span></button>
+          <button class="settings-menu-item" data-settings-tab="site">♙ <span>Site roles</span></button>
+          <button class="settings-menu-item" data-settings-tab="announcements">◉ <span>Announcements</span></button>
+        </nav>
+        <div class="settings-content">
+          <section class="settings-panel" data-settings-panel="personal"><h3>Personal settings</h3><p>Pixora uses your linked Emnity identity. Your display name, username, and profile picture are synced from Emnity Social.</p><div class="settings-identity"><span class="avatar avatar-me" id="settingsAvatar">?</span><div><strong id="settingsDisplayName">Loading…</strong><small id="settingsUsername">@loading</small></div></div><div class="pixora-avatar-controls"><p id="avatarSourceLabel">Using your Emnity picture</p><div class="pixora-avatar-actions"><button type="button" class="profile-settings-button" id="avatarUploadButton">Upload picture</button><button type="button" class="profile-settings-button" id="avatarSyncButton">Sync with Emnity</button><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></div><small id="avatarStatus">Your Pixora picture can be different from your Emnity picture. JPG, PNG, or WebP · up to 8 MB.</small></div><a class="settings-external-link" href="https://emnity-social-production.up.railway.app" target="_blank" rel="noopener noreferrer">Manage your Emnity profile ↗</a><h3>Pixora account</h3><p>Your Pixora posts, Sparks, likes, comments, saves, followers, and following are connected to this signed-in account.</p><button type="button" class="settings-signout" id="settingsSignOut">Sign out of Pixora</button></section>
+          <section class="settings-panel hidden" data-settings-panel="plus"><h3>Emnity Plus</h3><p>Emnity Plus membership and account-wide customizations are managed by Emnity Social.</p><a class="settings-external-link" href="https://emnity-social-production.up.railway.app" target="_blank" rel="noopener noreferrer">Open Emnity Social ↗</a></section>
+          <section class="settings-panel hidden" data-settings-panel="moderation"><h3>Moderation</h3><p>Keep Pixora welcoming: interact respectfully, share content you have permission to post, and report content that appears unsafe or violates community rules.</p><p>Pixora moderation controls will appear here as reporting and account-safety tools are added.</p></section>
+          <section class="settings-panel hidden" data-settings-panel="terms"><h3>Terms &amp; Conditions</h3><p>Use Pixora responsibly. You are responsible for the content you upload and must have the rights and permission needed to share it.</p><p>Do not use Pixora to harass others, impersonate people, or post unlawful or harmful content.</p></section>
+          <section class="settings-panel hidden" data-settings-panel="site"><h3>Site roles</h3><p>Your current Emnity site role is shown below. Role management remains restricted to authorized Emnity administrators.</p><div class="settings-role-value" id="settingsSiteRole">Member</div></section>
+          <section class="settings-panel hidden" data-settings-panel="announcements"><h3>Announcements</h3><p>Pixora announcements and product updates will appear here.</p><div class="settings-empty">No announcements yet.</div></section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js?v=19" defer></script>
+  <script src="/reels.js?v=1" defer></script>
+</body>
+</html>
