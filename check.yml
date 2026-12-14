@@ -1,0 +1,50 @@
+name: Pixora checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax-and-health:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pixora
+          POSTGRES_PASSWORD: pixora
+          POSTGRES_DB: pixora_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pixora -d pixora_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://pixora:pixora@127.0.0.1:5432/pixora_test
+      SESSION_SECRET: test-only-session-secret-that-is-long-enough-123456
+      PIXORA_SSO_SECRET: test-only-sso-secret-that-is-long-enough-123456789
+      PIXORA_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check server.js
+      - run: node --check public/app.js
+      - run: npm install
+      - run: |
+          npm start > /tmp/pixora.log 2>&1 &
+          echo $! > /tmp/pixora.pid
+          for i in {1..30}; do
+            if curl --fail http://127.0.0.1:3000/api/health; then
+              kill $(cat /tmp/pixora.pid)
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/pixora.log
+          exit 1
